@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سما جوجو & نوني</title>
+<title>سما جوجو & نوفي</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
 body{background:#0a0a2a;min-height:100vh;color:white;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -12,6 +12,10 @@ body{background:#0a0a2a;min-height:100vh;color:white;display:flex;align-items:ce
 .star{position:absolute;background:white;border-radius:50%;animation:twinkle 2s infinite}
 @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
 .moon{position:fixed;top:30px;left:30px;width:60px;height:60px;background:#fff8c9;border-radius:50%;box-shadow:0 0 40px 15px #fff8c9aa;z-index:1}
+.named-star{position:fixed;z-index:1;text-align:center;animation:float 3s ease-in-out infinite}
+.named-star .s{font-size:48px;filter:drop-shadow(0 0 15px #fff8c9)}
+.named-star .n{background:rgba(255,255,255,.9);color:#ff5a8a;padding:4px 12px;border-radius:20px;font-weight:bold;font-size:15px;margin-top:2px;display:inline-block}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .card{position:relative;z-index:2;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);padding:28px 20px;border-radius:24px;width:100%;max-width:360px;text-align:center}
 h1{font-size:30px;margin-bottom:8px}
 p{opacity:.85;line-height:1.7;margin-bottom:14px}
@@ -28,6 +32,8 @@ button{width:100%;padding:13px;border:none;border-radius:14px;background:#ff5a8a
 <body>
 <div class="stars" id="stars"></div>
 <div class="moon"></div>
+<div class="named-star" style="top:12%;right:12%"><div class="s">⭐</div><div class="n">جوجو</div></div>
+<div class="named-star" style="top:22%;left:12%;animation-delay:1s"><div class="s">🌟</div><div class="n">نوفي</div></div>
 <div class="card" id="lock">
 <h1>✨ سما ✨</h1>
 <p>في سما معمولة لينا<br>اكتبي كلمة السر عشان تفتحيها</p>
@@ -37,9 +43,9 @@ button{width:100%;padding:13px;border:none;border-radius:14px;background:#ff5a8a
 </div>
 <div class="card hidden" id="open">
 <div class="heart">❣️</div>
-<div class="names">جوجو & نوني</div>
+<div class="names">جوجو & نوفي</div>
 <h1>في سما معمولة لينا</h1>
-<p>في كل نجمه في السما دي ذكرى لنا<br>انتي النجمه اللي منوره سمايا وحياتي<br>أحبك يا نوني، وكل سما وانتي معايا ❣️✨</p>
+<p>في كل نجمه في السما دي ذكرى لنا<br>انتي النجمه اللي منوره سمايا وحياتي<br>أحبك يا نوفي، وكل سما وانتي معايا ❣️✨</p>
 <button class="music-btn" onclick="playSong()">▶️ شغلي أغنيتنا 🎵</button>
 <div id="videoBox" class="hidden">
 <iframe id="player" src="https://www.youtube.com/embed/ooUqxqSFR6I?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
