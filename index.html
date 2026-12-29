@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سما جوجو & نوني</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
+body{background:#0a0a2a;height:100vh;overflow:hidden;color:white;display:flex;align-items:center;justify-content:center}
+.stars{position:fixed;inset:0;z-index:0}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle 2s infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.moon{position:fixed;top:40px;left:40px;width:70px;height:70px;background:#fff8c9;border-radius:50%;box-shadow:0 0 40px 15px #fff8c9aa}
+.card{position:relative;z-index:2;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);padding:30px 22px;border-radius:24px;width:90%;max-width:360px;text-align:center}
+h1{font-size:32px;margin-bottom:8px}
+p{opacity:.85;line-height:1.7;margin-bottom:16px}
+input{width:100%;padding:13px;border-radius:14px;border:none;outline:none;text-align:center;font-size:16px;margin-bottom:12px}
+button{width:100%;padding:13px;border:none;border-radius:14px;background:#ff5a8a;color:white;font-size:17px;font-weight:bold}
+.hidden{display:none}
+.heart{font-size:55px;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.names{font-size:28px;font-weight:bold;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+<div class="card" id="lock">
+<h1>✨ سما ✨</h1>
+<p>في سما معمولة لينا<br>اكتبي كلمة السر عشان تفتحيها</p>
+<input type="password" id="pass" placeholder="كلمة السر">
+<button onclick="check()">افتحي السما 💫</button>
+<p id="err" style="color:#ff8fa3;margin-top:10px"></p>
+</div>
+<div class="card hidden" id="open">
+<div class="heart">💖</div>
+<div class="names">جوجو & نوني</div>
+<h1>في سما معمولة لينا</h1>
+<p>في كل نجمه في السما دي، في ذكرى لينا<br>انتو النجمتين اللي منورين سمايا كلها<br>أحبك يا نوني، وكل سما وانتي معايا ✨</p>
+<p style="font-size:13px;opacity:.6">6amsee8amari ♾️</p>
+</div>
+<script>
+const box=document.getElementById('stars');
+for(let i=0;i<120;i++){let s=document.createElement('div');s.className='star';let size=Math.random()*3+1;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*2+'s';box.appendChild(s)}
+function check(){
+if(document.getElementById('pass').value==='6amsee8amari'){
+document.getElementById('lock').classList.add('hidden');
+document.getElementById('open').classList.remove('hidden');
+}else{document.getElementById('err').innerText='كلمة السر غلط يا قمر، جربي تاني 🥺'}
+}
+</script>
+</body>
+</html>
