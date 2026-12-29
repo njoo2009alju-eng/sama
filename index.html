@@ -7,20 +7,22 @@
 <title>سما جوجو & نوني</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma}
-body{background:#0a0a2a;height:100vh;overflow:hidden;color:white;display:flex;align-items:center;justify-content:center}
+body{background:#0a0a2a;min-height:100vh;color:white;display:flex;align-items:center;justify-content:center;padding:20px}
 .stars{position:fixed;inset:0;z-index:0}
 .star{position:absolute;background:white;border-radius:50%;animation:twinkle 2s infinite}
 @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
-.moon{position:fixed;top:40px;left:40px;width:70px;height:70px;background:#fff8c9;border-radius:50%;box-shadow:0 0 40px 15px #fff8c9aa}
-.card{position:relative;z-index:2;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);padding:30px 22px;border-radius:24px;width:90%;max-width:360px;text-align:center}
-h1{font-size:32px;margin-bottom:8px}
-p{opacity:.85;line-height:1.7;margin-bottom:16px}
+.moon{position:fixed;top:30px;left:30px;width:60px;height:60px;background:#fff8c9;border-radius:50%;box-shadow:0 0 40px 15px #fff8c9aa;z-index:1}
+.card{position:relative;z-index:2;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);padding:28px 20px;border-radius:24px;width:100%;max-width:360px;text-align:center}
+h1{font-size:30px;margin-bottom:8px}
+p{opacity:.85;line-height:1.7;margin-bottom:14px}
 input{width:100%;padding:13px;border-radius:14px;border:none;outline:none;text-align:center;font-size:16px;margin-bottom:12px}
-button{width:100%;padding:13px;border:none;border-radius:14px;background:#ff5a8a;color:white;font-size:17px;font-weight:bold}
+button{width:100%;padding:13px;border:none;border-radius:14px;background:#ff5a8a;color:white;font-size:17px;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.music-btn{background:#fff;color:#ff5a8a}
 .hidden{display:none}
 .heart{font-size:55px;animation:beat 1s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 .names{font-size:28px;font-weight:bold;margin:10px 0}
+#player{width:100%;height:200px;border-radius:16px;border:none;margin-top:10px}
 </style>
 </head>
 <body>
@@ -38,16 +40,24 @@ button{width:100%;padding:13px;border:none;border-radius:14px;background:#ff5a8a
 <div class="names">جوجو & نوني</div>
 <h1>في سما معمولة لينا</h1>
 <p>في كل نجمه في السما دي، في ذكرى لينا<br>انتو النجمتين اللي منورين سمايا كلها<br>أحبك يا نوني، وكل سما وانتي معايا ✨</p>
+<button class="music-btn" onclick="playSong()">▶️ شغلي أغنيتنا 🎵</button>
+<div id="videoBox" class="hidden">
+<iframe id="player" src="https://www.youtube.com/embed/ooUqxqSFR6I?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
 <p style="font-size:13px;opacity:.6">6amsee8amari ♾️</p>
 </div>
 <script>
 const box=document.getElementById('stars');
 for(let i=0;i<120;i++){let s=document.createElement('div');s.className='star';let size=Math.random()*3+1;s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*2+'s';box.appendChild(s)}
 function check(){
-if(document.getElementById('pass').value==='6amsee8amari'){
-document.getElementById('lock').classList.add('hidden');
-document.getElementById('open').classList.remove('hidden');
-}else{document.getElementById('err').innerText='كلمة السر غلط يا قمر، جربي تاني 🥺'}
+ if(document.getElementById('pass').value==='6amsee8amari'){
+  document.getElementById('lock').classList.add('hidden');
+  document.getElementById('open').classList.remove('hidden');
+ } else { document.getElementById('err').innerText='كلمة السر غلط يا قمر، جربي تاني 🥺' }
+}
+function playSong(){
+ document.getElementById('videoBox').classList.remove('hidden');
+ document.getElementById('player').src = "https://www.youtube.com/embed/ooUqxqSFR6I?autoplay=1&enablejsapi=1";
 }
 </script>
 </body>
